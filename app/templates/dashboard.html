@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 shadow">
+            <div class="card-body">
+                <h5 class="card-title">Total de Produtos</h5>
+                <p class="card-text display-4">{{ total }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 shadow">
+            <div class="card-body">
+                <h5 class="card-title">Valor Total em Estoque</h5>
+                <p class="card-text display-5">R$ {{ "%.2f"|format(total_valor_estoque) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3 shadow">
+            <div class="card-body">
+                <h5 class="card-title">Produtos Críticos</h5>
+                <p class="card-text display-4">{{ criticos|length }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Atenção: Itens abaixo do mínimo</h5>
+    </div>
+    <div class="card-body p-0">
+        {% if criticos %}
+        <ul class="list-group list-group-flush">
+            {% for p in criticos %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ p.nome }} (Cód: {{ p.codigo }})
+                <span class="badge bg-danger rounded-pill">{{ p.qtd_atual }} un.</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="p-3 text-muted">Tudo certo! Nenhum produto abaixo do mínimo.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

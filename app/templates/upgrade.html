@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Faça o Upgrade para o Plano PRO</h1>
+
+<div style="border: 1px solid #ccc; padding: 20px; max-width: 400px;">
+    <h2>Plano Pro</h2>
+    <p>Por apenas <strong>R$ 29,90/mês</strong></p>
+    <ul>
+        <li>Produtos ilimitados</li>
+        <li>Cadastro de múltiplos usuários</li>
+        <li>Exportação de relatórios mensais</li>
+    </ul>
+    
+    {% if usuario.plano == 'gratis' %}
+        <form method="POST">
+            <button type="submit" style="background-color: green; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+                Simular Pagamento e Assinar
+            </button>
+        </form>
+    {% else %}
+        <p style="color: green; font-weight: bold;">Você já é assinante do Plano PRO!</p>
+    {% endif %}
+</div>
+{% endblock %}
